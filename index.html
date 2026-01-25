@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Algorithm Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Data Structures Visualizer</h1>
+
+    <div class="section">
+        <h2>Stack (LIFO)</h2>
+        <input id="stack-input" placeholder="Value">
+        <button onclick="push()">Push</button>
+        <button onclick="pop()">Pop</button>
+        <div id="stack"></div>
+    </div>
+
+    <div class="section">
+        <h2>Queue (FIFO)</h2>
+        <input id="queue-input" placeholder="Value">
+        <button onclick="enqueue()">Enqueue</button>
+        <button onclick="dequeue()">Dequeue</button>
+        <div id="queue"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
