@@ -2,29 +2,33 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Algorithm Visualizer</title>
+    <title>Data Structures Visualizer</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="container">
+<div class="app">
     <h1>Data Structures Visualizer</h1>
 
-    <div class="section">
+    <div class="structure">
         <h2>Stack (LIFO)</h2>
-        <input id="stack-input" placeholder="Value">
-        <button onclick="push()">Push</button>
-        <button onclick="pop()">Pop</button>
-        <div id="stack"></div>
+        <p>Last In, First Out</p>
+        <input id="stackInput" placeholder="Value">
+        <button onclick="pushStack()">Push</button>
+        <button onclick="popStack()">Pop</button>
+        <div id="stack" class="visual"></div>
     </div>
 
-    <div class="section">
+    <div class="structure">
         <h2>Queue (FIFO)</h2>
-        <input id="queue-input" placeholder="Value">
+        <p>First In, First Out</p>
+        <input id="queueInput" placeholder="Value">
         <button onclick="enqueue()">Enqueue</button>
         <button onclick="dequeue()">Dequeue</button>
-        <div id="queue"></div>
+        <div id="queue" class="visual"></div>
     </div>
+
+    <div id="log"></div>
 </div>
 
 <script src="script.js"></script>
