@@ -1,50 +1,73 @@
+// Arrays to represent the data structures
 const stack = [];
 const queue = [];
 
-// Stack operations
-function push() {
-    const val = document.getElementById("stack-input").value;
-    if (!val) return;
-    stack.push(val);
-    renderStack();
+// Grab DOM elements
+const stackDiv = document.getElementById("stack");
+const queueDiv = document.getElementById("queue");
+const log = document.getElementById("log");
+
+// Push value onto the stack (LIFO)
+function pushStack() {
+    const value = stackInput.value;
+    if (!value) return;
+
+    stack.push(value);
+    updateLog(`Stack push: ${value}`);
+    render();
 }
 
-function pop() {
-    stack.pop();
-    renderStack();
+// Pop value from the stack
+function popStack() {
+    if (stack.length === 0) return;
+
+    const removed = stack.pop();
+    updateLog(`Stack pop: ${removed}`);
+    render();
 }
 
-function renderStack() {
-    const el = document.getElementById("stack");
-    el.innerHTML = "";
-    [...stack].reverse().forEach(v => {
-        const div = document.createElement("div");
-        div.className = "box";
-        div.textContent = v;
-        el.appendChild(div);
-    });
-}
-
-// Queue operations
+// Add value to the queue (FIFO)
 function enqueue() {
-    const val = document.getElementById("queue-input").value;
-    if (!val) return;
-    queue.push(val);
-    renderQueue();
+    const value = queueInput.value;
+    if (!value) return;
+
+    queue.push(value);
+    updateLog(`Queue enqueue: ${value}`);
+    render();
 }
 
+// Remove value from the queue
 function dequeue() {
-    queue.shift();
-    renderQueue();
+    if (queue.length === 0) return;
+
+    const removed = queue.shift();
+    updateLog(`Queue dequeue: ${removed}`);
+    render();
 }
 
-function renderQueue() {
-    const el = document.getElementById("queue");
-    el.innerHTML = "";
-    queue.forEach(v => {
-        const div = document.createElement("div");
-        div.className = "box";
-        div.textContent = v;
-        el.appendChild(div);
+// Render both structures visually
+function render() {
+    stackDiv.innerHTML = "";
+    queueDiv.innerHTML = "";
+
+    // Render stack items
+    stack.forEach(item => {
+        const box = document.createElement("div");
+        box.className = "box stack-box";
+        box.textContent = item;
+        stackDiv.appendChild(box);
     });
+
+    // Render queue items
+    queue.forEach(item => {
+        const box = document.createElement("div");
+        box.className = "box queue-box";
+        box.textContent = item;
+        queueDiv.appendChild(box);
+    });
+}
+
+// Update operation log
+function updateLog(message) {
+    log.textContent = message;
 }
